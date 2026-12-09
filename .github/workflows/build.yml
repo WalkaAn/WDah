@@ -9,14 +9,14 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - name: Ambil BlackBox
         run: git clone --depth 1 https://github.com/ALEX5402/NewBlackbox.git wadah
       - name: Pasang SDK dan NDK
         run: |
           SDKM="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-34" "build-tools;34.0.0" "ndk;29.0.13846066"
+          "$SDKM" "platforms;android-35" "ndk;29.0.13846066"
       - name: Build APK
         working-directory: wadah
         run: |
@@ -26,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: wadah-apk
-          path: wadah/**/build/outputs/apk/**/*.apk
+          path: wadah/app/build/outputs/apk/**/*.apk
