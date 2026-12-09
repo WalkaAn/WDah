@@ -12,6 +12,15 @@ jobs:
           java-version: '21'
       - name: Ambil BlackBox
         run: git clone --depth 1 https://github.com/ALEX5402/NewBlackbox.git wadah
+      - name: Matikan akselerasi hardware tampilan
+        run: |
+          M=wadah/app/src/main/AndroidManifest.xml
+          if grep -q 'android:hardwareAccelerated' "$M"; then
+            sed -i 's/android:hardwareAccelerated="[a-z]*"/android:hardwareAccelerated="false"/g' "$M"
+          else
+            sed -i '0,/<application/s//<application android:hardwareAccelerated="false"/' "$M"
+          fi
+          grep -n hardwareAccelerated "$M" || true
       - name: Pasang SDK dan NDK
         run: |
           SDKM="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
